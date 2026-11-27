@@ -1,42 +1,28 @@
-# Bank Marketing Campaign Analysis
+# Bank Marketing Calls in PySpark
 
-This project uses PySpark to analyze a bank marketing campaign dataset. The goal is to evaluate different aspects of the campaign, including contact methods and their effectiveness, using machine learning models and A/B testing. The dataset used for this analysis is the "Bank Marketing" dataset from the UCI Machine Learning Repository.
+A PySpark notebook on the UCI Bank Marketing data: 41,188 phone calls a Portuguese bank made to sell term deposits, and whether each customer signed up.
 
-## Project Overview
+## What it does
 
-This project includes the following key components:
+- Downloads the data, cleans it and adds two flags (married, has a personal loan).
+- Plots the age distribution and the correlations between the numeric columns.
+- Trains a logistic regression on age, call duration, number of contacts in the campaign and the two flags. Area under the ROC curve on a 20% test split: 0.83.
+- Compares sign-up rates by how the customer was reached: 14.7% on a mobile phone against 5.2% on a landline.
 
-1. **Data Loading and Cleaning**:
-   - Load the bank marketing dataset.
-   - Clean the dataset by handling missing values and correcting data types.
+## Run it
 
-2. **Feature Engineering**:
-   - Create new features such as `is_married` and `has_loan`.
-   - Encode categorical variables.
+```bash
+pip install pyspark pandas wget matplotlib seaborn
+jupyter notebook bank_marketing_pyspark.ipynb
+```
 
-3. **Exploratory Data Analysis (EDA)**:
-   - Visualize the distribution of features.
-   - Analyze the correlation between features.
+The notebook downloads the dataset itself.
 
-4. **Machine Learning Model**:
-   - Train a Logistic Regression model to predict whether a customer will subscribe to a term deposit.
-   - Evaluate the model using accuracy and F1 score.
+## Notes
 
-5. **A/B Testing**:
-   - Divide the dataset into two groups based on the contact method (cellular vs. telephone).
-   - Calculate and compare conversion rates for both groups.
+- Call duration is only known once a call has ended, so a model meant to pick who to call should leave it out. The 0.83 is higher than such a model would get.
+- The two contact groups weren't assigned at random, so the gap in sign-up rates is a comparison, not the result of a controlled test.
 
-## Dataset
+## Data
 
-The dataset used in this project is the "Bank Marketing" dataset from the UCI Machine Learning Repository. It contains information about direct marketing campaigns (phone calls) of a Portuguese banking institution.
-
-## Getting Started
-
-### Prerequisites
-
-- Apache Spark
-- PySpark
-- Python 3.x
-- Pandas
-- Seaborn
-- Matplotlib
+[Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing), UCI Machine Learning Repository (bank-additional-full.csv).
